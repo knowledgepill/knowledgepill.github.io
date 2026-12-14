@@ -19,6 +19,10 @@ h2 {
     @apply mb-6
 }
 
+.markdown a {
+    @apply text-blue-700 underline underline-offset-2 hover:text-blue-900 break-words
+}
+
 .markdown ul {
     @apply list-disc ml-8
 }
@@ -51,12 +55,12 @@ h2 {
     @apply inline-block bg-gray-100 px-1 rounded-md
 }
 
-.markdown pre[class*="language-"] {
-    @apply inline-block bg-gray-100 px-1 rounded-md w-full px-4 py-4 mb-8
+.markdown pre {
+    @apply inline-block overflow-x-auto bg-gray-100 px-1 rounded-md w-full px-4 py-4 mb-8
 }
 
-.markdown code[class*="language-"] {
-    @apply bg-none text-sm
+.markdown pre code {
+    @apply bg-none p-0 text-sm
 }
 
 .markdown table {
