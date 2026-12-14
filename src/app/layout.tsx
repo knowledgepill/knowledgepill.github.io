@@ -1,4 +1,5 @@
 import Footer from "@/components/footer";
+import {ThemeSwitcher} from "@/components/theme-switcher";
 import type {Metadata} from "next";
 
 import "./globals.css";
@@ -15,11 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-    <body>
+    <body className="dark:bg-slate-900 dark:text-slate-300">
+    <ThemeSwitcher/>
     <main>
       {children}
     </main>
-    <footer className="bg-neutral-50 border-t border-neutral-200 dark:bg-slate-800">
+    <footer className="bg-neutral-50 border-t border-neutral-200 dark:bg-slate-800 dark:border-slate-700">
       <Footer/>
     </footer>
     </body>

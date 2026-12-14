@@ -8,7 +8,9 @@ import {TagsList} from "@/components/tags-list";
 type Props = {
   title: string;
   coverImage: string;
+  coverImageDark?: string;
   previewImage?: string;
+  previewImageDark?: string;
   date: string;
   excerpt: string;
   author: Author;
@@ -21,7 +23,9 @@ type Props = {
 export function PostPreview({
                               title,
                               coverImage,
+                              coverImageDark,
                               previewImage,
+                              previewImageDark,
                               date,
                               excerpt,
                               author,
@@ -34,12 +38,18 @@ export function PostPreview({
     <div>
       {showCoverImage && (previewImage || coverImage) && (
         <div className="mb-5">
-          <CoverImage slug={slug} title={title} src={previewImage || coverImage} square={!!previewImage}/>
+          <CoverImage
+            slug={slug}
+            title={title}
+            src={previewImage || coverImage}
+            srcDark={previewImage ? previewImageDark : coverImageDark}
+            square={!!previewImage}
+          />
         </div>
       )}
 
       {preview && (
-        <span className="inline-block px-3 py-1 mr-2 mb-2 bg-black  text-xs font-light text-white">
+        <span className="inline-block px-3 py-1 mr-2 mb-2 bg-black dark:bg-slate-700 text-xs font-light text-white">
             Preview
         </span>
       )}

@@ -1,18 +1,20 @@
 import cn from "classnames";
 import Link from "next/link";
-import Image from "next/image";
+import {ThemeImage} from "@/components/theme-image";
 
 type Props = {
   title: string;
   src: string;
+  srcDark?: string;
   slug?: string;
   square?: boolean;
 };
 
-const CoverImage = ({ title, src, slug, square = false }: Props) => {
+const CoverImage = ({ title, src, srcDark, slug, square = false }: Props) => {
   const image = (
-    <Image
+    <ThemeImage
       src={src}
+      srcDark={srcDark}
       alt={`Cover Image for ${title}`}
       className={cn("w-full", {
         "hover:shadow-lg transition-shadow duration-200": slug,

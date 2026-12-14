@@ -17,7 +17,7 @@ export default async function PostsList() {
         .map((p) => (
           <li key={p.slug} className="mb-2">
             <Link href={p.slug} className="flex items-center gap-6">
-              <div className="inline-block text-gray-500">
+              <div className="inline-block text-gray-500 dark:text-slate-400">
                 <DateFormatter dateString={p.date}/>
               </div>
               <div>

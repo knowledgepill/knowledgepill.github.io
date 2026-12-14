@@ -26,7 +26,7 @@ export default function Index() {
               .filter((tag) => !!tag && tag.trim().length > 0)
               .map((tag) =>
                 <span key={tag}
-                      className="inline-block bg-gray-50 px-3 py-1 text-xs font-light text-gray-700 mr-2 mb-2">
+                      className="inline-block bg-gray-50 dark:bg-slate-800 px-3 py-1 text-xs font-light text-gray-700 dark:text-slate-300 mr-2 mb-2">
                   {tag}
                 </span>
               )
@@ -34,7 +34,7 @@ export default function Index() {
           {
             allPosts.length > 0 && allPosts.findIndex((post) => post.preview) > -1 && (
               <span key="preview-tag"
-                    className="inline-block bg-black px-3 py-1 text-xs font-light text-white mr-2 mb-2">
+                    className="inline-block bg-black dark:bg-slate-700 px-3 py-1 text-xs font-light text-white mr-2 mb-2">
                   Preview
               </span>
             )
