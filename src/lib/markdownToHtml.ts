@@ -3,7 +3,6 @@ import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import {unified} from "unified";
-import remarkDirective from "remark-directive";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMath from "remark-math";
 import rehypeRaw from "rehype-raw";
@@ -14,7 +13,6 @@ export default async function markdownToHtml(markdown: string) {
 
   const processor = unified()
     .use(remarkParse)
-    .use(remarkDirective)
     .use(remarkFrontmatter)
     .use(remarkGfm)
     .use(remarkMath)
