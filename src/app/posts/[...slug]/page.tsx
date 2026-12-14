@@ -1,66 +1,47 @@
-import {Metadata} from "next";
+import type {Metadata} from "next";
 import {notFound} from "next/navigation";
+import {PreviewBanner} from "@/components/blog/preview-banner";
+import {MagazineArticle} from "@/components/pages/magazine/article";
 import {getAllPosts, getPostBySlug} from "@/lib/api";
-import markdownToHtml from "@/lib/markdownToHtml";
-import {PostBody} from "@/components/post-body";
-import {PostHeader} from "@/components/post-header";
-import PreviewAlert from "@/components/preview-alert";
+import {getArticles, toArticle} from "@/lib/articles";
+import {renderArticle} from "@/lib/render-article";
 
-type Params = {
-  params: Promise<{
-    slug: string[];
-  }>;
-};
+type Props = { params: Promise<{ slug: string[] }> };
 
-export default async function Post(props: Params) {
-  const params = await props.params;
-  const post = getPostBySlug(params.slug.join("/"));
+export const dynamicParams = false;
 
-  if (!post) {
-    return notFound();
-  }
-
-  const content = await markdownToHtml(post.content || "");
-
-  return (
-    <>
-      <PreviewAlert preview={post.preview} />
-      <PostHeader
-        title={post.title}
-        coverImage={post.coverImage}
-        coverImageDark={post.coverImageDark}
-        date={post.date}
-        author={post.author}
-      />
-      <PostBody content={content}/>
-    </>
-  );
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({slug: post.slug.split("/")}));
 }
 
-export async function generateMetadata(props: Params): Promise<Metadata> {
-  const params = await props.params;
-  const post = getPostBySlug(params.slug.join("/"));
+async function findPost({params}: Props) {
+  const {slug} = await params;
+  return getPostBySlug(slug.join("/")) ?? notFound();
+}
 
-  if (!post) {
-    return notFound();
-  }
-
-  const title = `${post.title} | Knowledge Pill`;
-
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const post = await findPost(props);
   return {
-    title,
+    title: post.title,
+    description: post.excerpt,
+    robots: post.preview ? {index: false} : undefined,
     openGraph: {
-      title,
-      images: [post.ogImage?.url],
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+      images: post.ogImage?.url ? [post.ogImage.url] : undefined,
     },
+    twitter: {card: "summary_large_image"},
   };
 }
 
-export async function generateStaticParams() {
-  const posts = getAllPosts();
-
-  return posts
-    .map((post) => ({
-    slug: [...post.slug.split("/")],
-  }));
+export default async function Post(props: Props) {
+  const post = await findPost(props);
+  return (
+    <>
+      {post.preview && <PreviewBanner/>}
+      <MagazineArticle article={toArticle(post)} body={await renderArticle(post.content)} articles={getArticles()}/>
+    </>
+  );
 }

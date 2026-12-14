@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/newsreader";
+@import "./article.css";
+
+/* The theme switch sets the class "dark" on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Same palette as the article covers (themes.json of the social-graphics skill).
+   The light teal is a little darker, so that small text stays readable. */
+:root {
+  --background: #ffffff;
+  --foreground: #0e1726;
+  --card: #ffffff;
+  --card-foreground: #0e1726;
+  --popover: #ffffff;
+  --popover-foreground: #0e1726;
+  --primary: #0a7a68;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #0e1726;
+  --muted: #eef2f6;
+  --muted-foreground: #56657a;
+  --accent: #e3f3ef;
+  --accent-foreground: #0a5f51;
+  --destructive: #b42318;
+  --border: #d5dde6;
+  --input: #c9d3de;
+  --ring: #0a7a68;
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1322;
+  --foreground: #f2f6fa;
+  --card: #121e33;
+  --card-foreground: #f2f6fa;
+  --popover: #121e33;
+  --popover-foreground: #f2f6fa;
+  --primary: #5ee0c1;
+  --primary-foreground: #0b1322;
+  --secondary: #17233a;
+  --secondary-foreground: #f2f6fa;
+  --muted: #17233a;
+  --muted-foreground: #a3b0c0;
+  --accent: #14343a;
+  --accent-foreground: #8cebd3;
+  --destructive: #ff8a7a;
+  --border: #24344f;
+  --input: #3a4b66;
+  --ring: #5ee0c1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  a {
+    @apply rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+  }
+}

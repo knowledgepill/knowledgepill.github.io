@@ -1,0 +1,123 @@
+/* The text of an article. The three looks only change the font and the size. */
+.markdown {
+  --heading-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+
+  &.font-serif {
+    --heading-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+
+  > * + * { margin-top: 1.25em; }
+
+  h2, h3 {
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+    scroll-margin-top: 5.5rem;
+  }
+  h2 { font-size: 1.65em; margin-top: 2em; }
+  h3 { font-size: 1.25em; margin-top: 1.75em; }
+  h2 + *, h3 + * { margin-top: 0.75em; }
+
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    &:hover { text-decoration-thickness: 2px; }
+  }
+  sup { margin-left: -0.15em; line-height: 0; font-size: 0.7em; font-family: var(--font-sans); }
+  sup a { padding: 0.3em 0.2em; text-decoration: none; font-weight: 500; }
+
+  strong { font-weight: 600; }
+  ul, ol { padding-left: 1.4em; }
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  li + li { margin-top: 0.5em; }
+  li::marker { color: var(--muted-foreground); }
+  li > * + * { margin-top: 0.75em; }
+
+  blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 1.1em;
+    color: var(--muted-foreground);
+  }
+  hr { margin-block: 2.5em; border-color: var(--border); }
+
+  :not(pre) > code {
+    border-radius: 0.3em;
+    background: var(--muted);
+    padding: 0.15em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  /* Diagrams have dark text, so they keep a white background in the dark theme */
+  img {
+    display: block;
+    width: 100%;
+    max-height: 34rem;
+    margin-inline: auto;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+  }
+
+  figure.code {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    font-family: var(--font-sans);
+
+    figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--muted-foreground);
+    }
+    button {
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding: 0.2rem 0.55rem;
+      outline: none;
+      &:hover { background: var(--muted); color: var(--foreground); }
+      &:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      outline-offset: -2px;
+    }
+    .shiki, .shiki span { color: var(--shiki-light); }
+  }
+
+  figure.table-scroll {
+    overflow-x: auto;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+
+    table { width: 100%; text-align: left; }
+    td { border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-weight: 600; }
+    thead :is(th, td) { border-bottom: 1px solid var(--foreground); }
+    th, td { padding: 0.6rem 1.25rem 0.6rem 0; min-width: 7rem; }
+  }
+}
+
+.dark .markdown {
+  img { background: #ffffff; padding: 0.75rem; }
+  figure.code .shiki, figure.code .shiki span { color: var(--shiki-dark); }
+}

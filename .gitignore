@@ -39,3 +39,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 out
+# Storybook
+/storybook-static
+/.storybook/static/samples
