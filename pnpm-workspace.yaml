@@ -1,3 +1,0 @@
-# esbuild works without its install script, so no package may run one
-allowBuilds:
-  esbuild: false
