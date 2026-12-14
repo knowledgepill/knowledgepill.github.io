@@ -2,15 +2,12 @@
 // Run: node .storybook/make-samples.mjs <path to research>
 import fs from "node:fs";
 import path from "node:path";
-import {createRequire} from "node:module";
 import matter from "gray-matter";
 import {articleFields} from "../src/lib/article-fields.ts";
 import {renderArticle} from "../src/lib/render-article.ts";
 
 const research = process.argv[2];
 if (!research) throw new Error("Give the path to the research folder");
-const require = createRequire(import.meta.url);
-const sharp = require(require.resolve("sharp", {paths: [fs.realpathSync("node_modules/next")]}));
 
 // These articles come first within one day
 const FIRST = [
@@ -36,7 +33,7 @@ const articles = [];
 for (const run of fs.readdirSync(research).sort()) {
   const output = path.join(research, run, "output");
   const file = path.join(output, "blog-post.md");
-  if (!fs.existsSync(file) || !fs.existsSync(path.join(output, "headers/flat-light/cover.png"))) continue;
+  if (!fs.existsSync(file) || !fs.existsSync(path.join(output, "headers/flat-light/diagram.webp"))) continue;
   let parsed;
   try {
     parsed = matter(fs.readFileSync(file, "utf8"), {});
@@ -54,7 +51,7 @@ for (const run of fs.readdirSync(research).sort()) {
   };
   for (const theme of ["light", "dark"]) {
     const name = `${run}-${theme}.webp`;
-    await sharp(path.join(output, `headers/flat-${theme}/cover.png`)).resize(1600).webp({quality: 78}).toFile(path.join(covers, name));
+    fs.copyFileSync(path.join(output, `headers/flat-${theme}/diagram.webp`), path.join(covers, name));
     article[theme === "light" ? "cover" : "coverDark"] = `/samples/${name}`;
   }
   articles.push(article);

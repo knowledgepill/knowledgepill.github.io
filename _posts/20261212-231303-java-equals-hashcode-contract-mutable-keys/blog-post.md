@@ -2,8 +2,8 @@
 title: "The Object That Vanished From a HashSet (While Still Being in It)"
 excerpt: "The equals and hashCode contract in plain words, and why changing one field can make an object unfindable in a HashSet."
 preview: false
-coverImage: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/cover-light.webp"
-coverImageDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/cover-dark.webp"
+coverImage: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/diagram-light.webp"
+coverImageDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/diagram-dark.webp"
 ogImage:
   url: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/og.png"
 date: "2026-12-14T00:00:00.000Z"
