@@ -13,7 +13,7 @@ export function MagazineNotFound({articles}: { articles: Article[] }) {
           There&apos;s nothing at this address. The link may be old or have a typo.
         </p>
         <p className="flex flex-wrap gap-x-6 gap-y-2 text-primary">
-          <Link href="/articles" className="underline underline-offset-4">Search all articles</Link>
+          <Link href="/articles" className="underline underline-offset-4">See all articles</Link>
           <Link href="/" className="underline underline-offset-4">Go to the home page</Link>
         </p>
       </header>

@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {SearchIcon} from "lucide-react";
-import {buttonVariants} from "@/components/ui/button";
 import {ThemeToggle} from "@/components/blog/theme-toggle";
 
 const links = [
@@ -33,16 +31,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <Link
-            href="/articles"
-            aria-label="Search articles"
-            className={buttonVariants({variant: "ghost", size: "icon-sm"})}
-          >
-            <SearchIcon/>
-          </Link>
-          <ThemeToggle/>
-        </div>
+        <div className="ml-auto"><ThemeToggle/></div>
       </div>
     </header>
   );

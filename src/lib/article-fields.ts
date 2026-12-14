@@ -7,6 +7,5 @@ export function articleFields(tags: string[] = [], content: string) {
   return {
     minutes: Math.max(1, Math.round(words / 220)),
     topics: tags.filter((tag) => !FORMATS.includes(tag)),
-    format: tags.find((tag) => FORMATS.includes(tag)) ?? null,
   };
 }

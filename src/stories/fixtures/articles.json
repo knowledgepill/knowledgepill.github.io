@@ -9,7 +9,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-030524-virtual-threads-scarce-resources-light.webp",
     "coverDark": "/samples/20261214-030524-virtual-threads-scarce-resources-dark.webp"
   },
@@ -23,7 +22,6 @@
       "Microservices",
       "Resilience"
     ],
-    "format": "Overviews",
     "cover": "/samples/20261214-002439-resilience-timeouts-retries-circuit-breaker-light.webp",
     "coverDark": "/samples/20261214-002439-resilience-timeouts-retries-circuit-breaker-dark.webp"
   },
@@ -37,7 +35,6 @@
       "JVM",
       "Containers"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-031913-jvm-heap-sizing-containers-gc-choice-light.webp",
     "coverDark": "/samples/20261214-031913-jvm-heap-sizing-containers-gc-choice-dark.webp"
   },
@@ -51,7 +48,6 @@
       "PostgreSQL",
       "Spring Data"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-002447-keyset-pagination-large-tables-light.webp",
     "coverDark": "/samples/20261214-002447-keyset-pagination-large-tables-dark.webp"
   },
@@ -65,7 +61,6 @@
       "Java",
       "Spring"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-082135-transactional-silent-failures-light.webp",
     "coverDark": "/samples/20261214-082135-transactional-silent-failures-dark.webp"
   },
@@ -79,7 +74,6 @@
       "Java",
       "Spring"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-081817-spring-boot-auto-configuration-internals-light.webp",
     "coverDark": "/samples/20261214-081817-spring-boot-auto-configuration-internals-dark.webp"
   },
@@ -93,7 +87,6 @@
       "Java",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-081340-jvm-high-cpu-runbook-light.webp",
     "coverDark": "/samples/20261214-081340-jvm-high-cpu-runbook-dark.webp"
   },
@@ -107,7 +100,6 @@
       "Java",
       "Records"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-081208-java-immutable-objects-defensive-copies-light.webp",
     "coverDark": "/samples/20261214-081208-java-immutable-objects-defensive-copies-dark.webp"
   },
@@ -122,7 +114,6 @@
       "JPA",
       "Hibernate"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-080604-jpa-entity-equals-hashcode-light.webp",
     "coverDark": "/samples/20261214-080604-jpa-entity-equals-hashcode-dark.webp"
   },
@@ -136,7 +127,6 @@
       "Java",
       "Performance"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-080405-java-streams-internals-parallel-light.webp",
     "coverDark": "/samples/20261214-080405-java-streams-internals-parallel-dark.webp"
   },
@@ -150,7 +140,6 @@
       "Java",
       "Exceptions"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-080404-exception-strategy-for-a-team-light.webp",
     "coverDark": "/samples/20261214-080404-exception-strategy-for-a-team-dark.webp"
   },
@@ -164,7 +153,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-032655-completablefuture-fan-out-timeouts-light.webp",
     "coverDark": "/samples/20261214-032655-completablefuture-fan-out-timeouts-dark.webp"
   },
@@ -178,7 +166,6 @@
       "JVM",
       "Memory"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-032327-java-off-heap-memory-leak-nmt-light.webp",
     "coverDark": "/samples/20261214-032327-java-off-heap-memory-leak-nmt-dark.webp"
   },
@@ -193,7 +180,6 @@
       "Domain modeling",
       "JPA"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261214-031505-algebraic-data-types-java-payment-result-light.webp",
     "coverDark": "/samples/20261214-031505-algebraic-data-types-java-payment-result-dark.webp"
   },
@@ -207,7 +193,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-030717-concurrenthashmap-internals-bin-locks-light.webp",
     "coverDark": "/samples/20261214-030717-concurrenthashmap-internals-bin-locks-dark.webp"
   },
@@ -221,7 +206,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-030517-java-memory-model-safe-publication-light.webp",
     "coverDark": "/samples/20261214-030517-java-memory-model-safe-publication-dark.webp"
   },
@@ -235,7 +219,6 @@
       "API design",
       "PostgreSQL"
     ],
-    "format": "Deep dives",
     "cover": "/samples/20261214-002450-idempotency-key-create-payment-api-light.webp",
     "coverDark": "/samples/20261214-002450-idempotency-key-create-payment-api-dark.webp"
   },
@@ -249,7 +232,6 @@
       "Kafka",
       "Distributed systems"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-070000-kafka-partitions-ordering-exactly-once-light.webp",
     "coverDark": "/samples/20261213-070000-kafka-partitions-ordering-exactly-once-dark.webp"
   },
@@ -263,7 +245,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-031500-java-deadlock-detection-prevention-light.webp",
     "coverDark": "/samples/20261213-031500-java-deadlock-detection-prevention-dark.webp"
   },
@@ -277,7 +258,6 @@
       "Java",
       "Reactive programming"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-050000-reactive-streams-backpressure-strategies-light.webp",
     "coverDark": "/samples/20261213-050000-reactive-streams-backpressure-strategies-dark.webp"
   },
@@ -291,7 +271,6 @@
       "Java",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-090000-java-p99-tail-latency-diagnosis-light.webp",
     "coverDark": "/samples/20261213-090000-java-p99-tail-latency-diagnosis-dark.webp"
   },
@@ -305,7 +284,6 @@
       "Java",
       "Spring"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-070000-spring-aop-proxies-self-invocation-cglib-light.webp",
     "coverDark": "/samples/20261213-070000-spring-aop-proxies-self-invocation-cglib-dark.webp"
   },
@@ -319,7 +297,6 @@
       "Java",
       "Testing"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-110000-testing-concurrent-event-driven-java-code-light.webp",
     "coverDark": "/samples/20261213-110000-testing-concurrent-event-driven-java-code-dark.webp"
   },
@@ -333,7 +310,6 @@
       "System design",
       "Distributed systems"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-110000-system-design-real-time-trading-blotter-light.webp",
     "coverDark": "/samples/20261213-110000-system-design-real-time-trading-blotter-dark.webp"
   },
@@ -347,7 +323,6 @@
       "Java",
       "JVM"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-110000-java-string-integer-equality-pool-cache-light.webp",
     "coverDark": "/samples/20261213-110000-java-string-integer-equality-pool-cache-dark.webp"
   },
@@ -361,7 +336,6 @@
       "Java",
       "Design patterns"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-110000-design-patterns-event-driven-trading-systems-light.webp",
     "coverDark": "/samples/20261213-110000-design-patterns-event-driven-trading-systems-dark.webp"
   },
@@ -375,7 +349,6 @@
       "Kafka",
       "Messaging"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-090000-kafka-vs-rabbitmq-vs-solace-trading-light.webp",
     "coverDark": "/samples/20261213-090000-kafka-vs-rabbitmq-vs-solace-trading-dark.webp"
   },
@@ -389,7 +362,6 @@
       "Java",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-090000-java-profiling-jfr-async-profiler-pitfalls-light.webp",
     "coverDark": "/samples/20261213-090000-java-profiling-jfr-async-profiler-pitfalls-dark.webp"
   },
@@ -403,7 +375,6 @@
       "Java",
       "Distributed systems"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-090000-idempotent-consumers-outbox-pattern-light.webp",
     "coverDark": "/samples/20261213-090000-idempotent-consumers-outbox-pattern-dark.webp"
   },
@@ -417,7 +388,6 @@
       "Java",
       "Distributed systems"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-090000-hazelcast-consistency-partitions-split-brain-light.webp",
     "coverDark": "/samples/20261213-090000-hazelcast-consistency-partitions-split-brain-dark.webp"
   },
@@ -431,7 +401,6 @@
       "Java",
       "Spring"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-070000-spring-transactional-propagation-pitfalls-light.webp",
     "coverDark": "/samples/20261213-070000-spring-transactional-propagation-pitfalls-dark.webp"
   },
@@ -445,7 +414,6 @@
       "Java",
       "Spring"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-070000-spring-bean-lifecycle-scopes-testability-light.webp",
     "coverDark": "/samples/20261213-070000-spring-bean-lifecycle-scopes-testability-dark.webp"
   },
@@ -459,7 +427,6 @@
       "Java",
       "Reactive programming"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-070000-rxjava-error-handling-retry-backoff-light.webp",
     "coverDark": "/samples/20261213-070000-rxjava-error-handling-retry-backoff-dark.webp"
   },
@@ -473,7 +440,6 @@
       "Java",
       "Reactive programming"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-050000-rxjava-schedulers-subscribeon-observeon-light.webp",
     "coverDark": "/samples/20261213-050000-rxjava-schedulers-subscribeon-observeon-dark.webp"
   },
@@ -487,7 +453,6 @@
       "Java",
       "Reactive programming"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-050000-rxjava-hot-cold-observables-share-replay-light.webp",
     "coverDark": "/samples/20261213-050000-rxjava-hot-cold-observables-share-replay-dark.webp"
   },
@@ -501,7 +466,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-050000-java-virtual-threads-pinning-jdk-25-light.webp",
     "coverDark": "/samples/20261213-050000-java-virtual-threads-pinning-jdk-25-dark.webp"
   },
@@ -515,7 +479,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-050000-java-scoped-values-structured-concurrency-light.webp",
     "coverDark": "/samples/20261213-050000-java-scoped-values-structured-concurrency-dark.webp"
   },
@@ -529,7 +492,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-031500-java-thread-pool-sizing-queue-rejection-light.webp",
     "coverDark": "/samples/20261213-031500-java-thread-pool-sizing-queue-rejection-dark.webp"
   },
@@ -543,7 +505,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-031500-java-countdownlatch-cyclicbarrier-semaphore-light.webp",
     "coverDark": "/samples/20261213-031500-java-countdownlatch-cyclicbarrier-semaphore-dark.webp"
   },
@@ -557,7 +518,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-031500-java-completablefuture-common-pool-exhaustion-light.webp",
     "coverDark": "/samples/20261213-031500-java-completablefuture-common-pool-exhaustion-dark.webp"
   },
@@ -571,7 +531,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-031500-java-cas-compareandset-aba-problem-light.webp",
     "coverDark": "/samples/20261213-031500-java-cas-compareandset-aba-problem-dark.webp"
   },
@@ -585,7 +544,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-013000-java-volatile-visibility-vs-atomicity-light.webp",
     "coverDark": "/samples/20261213-013000-java-volatile-visibility-vs-atomicity-dark.webp"
   },
@@ -599,7 +557,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-013000-java-thread-safety-levels-sharing-mutable-state-light.webp",
     "coverDark": "/samples/20261213-013000-java-thread-safety-levels-sharing-mutable-state-dark.webp"
   },
@@ -613,7 +570,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-013000-java-synchronized-vs-reentrantlock-light.webp",
     "coverDark": "/samples/20261213-013000-java-synchronized-vs-reentrantlock-dark.webp"
   },
@@ -627,7 +583,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-013000-java-concurrenthashmap-atomic-compound-operations-light.webp",
     "coverDark": "/samples/20261213-013000-java-concurrenthashmap-atomic-compound-operations-dark.webp"
   },
@@ -641,7 +596,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-013000-java-concurrent-collections-event-fan-out-light.webp",
     "coverDark": "/samples/20261213-013000-java-concurrent-collections-event-fan-out-dark.webp"
   },
@@ -655,7 +609,6 @@
       "Java",
       "Memory"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-001500-java-weak-soft-phantom-references-cleaner-light.webp",
     "coverDark": "/samples/20261213-001500-java-weak-soft-phantom-references-cleaner-dark.webp"
   },
@@ -669,7 +622,6 @@
       "JVM",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-001500-java-stop-the-world-pauses-diagnosis-light.webp",
     "coverDark": "/samples/20261213-001500-java-stop-the-world-pauses-diagnosis-dark.webp"
   },
@@ -683,7 +635,6 @@
       "JVM",
       "Memory"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-001500-java-metaspace-oom-class-loader-leaks-light.webp",
     "coverDark": "/samples/20261213-001500-java-metaspace-oom-class-loader-leaks-dark.webp"
   },
@@ -697,7 +648,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-001500-java-memory-model-happens-before-data-race-light.webp",
     "coverDark": "/samples/20261213-001500-java-memory-model-happens-before-data-race-dark.webp"
   },
@@ -711,7 +661,6 @@
       "JVM",
       "Memory"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261213-001500-java-memory-leak-production-diagnosis-light.webp",
     "coverDark": "/samples/20261213-001500-java-memory-leak-production-diagnosis-dark.webp"
   },
@@ -725,7 +674,6 @@
       "Java",
       "Collections"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-231303-java-equals-hashcode-contract-mutable-keys-light.webp",
     "coverDark": "/samples/20261212-231303-java-equals-hashcode-contract-mutable-keys-dark.webp"
   },
@@ -739,7 +687,6 @@
       "Java",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-231303-java-object-memory-layout-autoboxing-cost-light.webp",
     "coverDark": "/samples/20261212-231303-java-object-memory-layout-autoboxing-cost-dark.webp"
   },
@@ -753,7 +700,6 @@
       "JVM",
       "Performance"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-233805-java-garbage-collectors-g1-zgc-shenandoah-light.webp",
     "coverDark": "/samples/20261212-233805-java-garbage-collectors-g1-zgc-shenandoah-dark.webp"
   },
@@ -767,7 +713,6 @@
       "Java",
       "Clean code"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-233805-java-var-local-variable-type-inference-light.webp",
     "coverDark": "/samples/20261212-233805-java-var-local-variable-type-inference-dark.webp"
   },
@@ -781,7 +726,6 @@
       "Java",
       "Clean code"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-233805-java-lambdas-method-references-readability-light.webp",
     "coverDark": "/samples/20261212-233805-java-lambdas-method-references-readability-dark.webp"
   },
@@ -795,7 +739,6 @@
       "Java",
       "Exceptions"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-233805-java-exception-design-financial-systems-light.webp",
     "coverDark": "/samples/20261212-233805-java-exception-design-financial-systems-dark.webp"
   },
@@ -809,7 +752,6 @@
       "Java",
       "Object design"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-233805-java-deep-vs-shallow-copy-object-graph-light.webp",
     "coverDark": "/samples/20261212-233805-java-deep-vs-shallow-copy-object-graph-dark.webp"
   },
@@ -823,7 +765,6 @@
       "Java",
       "Generics"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-231303-java-type-erasure-practical-consequences-light.webp",
     "coverDark": "/samples/20261212-231303-java-type-erasure-practical-consequences-dark.webp"
   },
@@ -837,7 +778,6 @@
       "Java",
       "Exceptions"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-231303-java-try-with-resources-suppressed-exceptions-light.webp",
     "coverDark": "/samples/20261212-231303-java-try-with-resources-suppressed-exceptions-dark.webp"
   },
@@ -851,7 +791,6 @@
       "Java",
       "Domain modeling"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-231303-java-records-sealed-classes-pattern-switch-light.webp",
     "coverDark": "/samples/20261212-231303-java-records-sealed-classes-pattern-switch-dark.webp"
   },
@@ -865,7 +804,6 @@
       "Java",
       "Concurrency"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261212-223754-java-hashmap-internals-concurrent-modification-light.webp",
     "coverDark": "/samples/20261212-223754-java-hashmap-internals-concurrent-modification-dark.webp"
   },
@@ -879,7 +817,6 @@
       "Java",
       "JVM"
     ],
-    "format": "Screening questions",
     "cover": "/samples/20261211-003322-java-string-pool-immutability-integer-cache-light.webp",
     "coverDark": "/samples/20261211-003322-java-string-pool-immutability-integer-cache-dark.webp"
   }

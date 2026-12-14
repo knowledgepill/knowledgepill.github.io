@@ -1,29 +1,8 @@
 "use client";
 
-import {SearchIcon} from "lucide-react";
-import {Button} from "@/components/ui/button";
-import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from "@/components/ui/empty";
-import {InputGroup, InputGroupAddon, InputGroupInput} from "@/components/ui/input-group";
 import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
 import {cn} from "@/lib/utils";
 import type {Topic} from "@/components/blog/article";
-
-type SearchProps = { query: string; onChange: (query: string) => void; className?: string };
-
-export function ArticleSearch({query, onChange, className}: SearchProps) {
-  return (
-    <InputGroup className={cn("h-10", className)}>
-      <InputGroupAddon><SearchIcon/></InputGroupAddon>
-      <InputGroupInput
-        type="search"
-        aria-label="Search articles"
-        placeholder="Search by title, summary or topic"
-        value={query}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </InputGroup>
-  );
-}
 
 type FilterProps = { topics: Topic[]; topic: string | null; onChange: (topic: string | null) => void; className?: string };
 
@@ -57,19 +36,5 @@ export function ResultCount({found, all}: { found: number; all: number }) {
     <p role="status" className="text-sm text-muted-foreground tabular-nums">
       {found === all ? `${all} articles` : `${found} of ${all} articles`}
     </p>
-  );
-}
-
-export function NoResults({onReset}: { onReset: () => void }) {
-  return (
-    <Empty className="border">
-      <EmptyHeader>
-        <EmptyTitle>No articles found</EmptyTitle>
-        <EmptyDescription>Try a shorter word, or remove the topic filter.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button variant="outline" onClick={onReset}>Show all articles</Button>
-      </EmptyContent>
-    </Empty>
   );
 }

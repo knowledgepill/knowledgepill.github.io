@@ -5,7 +5,6 @@ export type Article = {
   date: string;
   minutes: number;
   topics: string[];
-  format?: string | null;
   cover?: string;
   coverDark?: string;
 };
@@ -61,14 +60,4 @@ export function relatedArticles(article: Article, articles: Article[], limit = 3
     .sort((a, b) => score(b.marks) - score(a.marks))
     .slice(0, limit)
     .map(({other}) => other);
-}
-
-/** Every word has to appear somewhere in the title, the summary or the topics. */
-export function searchArticles(articles: Article[], query: string, topic: string | null): Article[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return articles.filter((article) => {
-    if (topic && !article.topics.includes(topic)) return false;
-    const text = [article.title, article.excerpt, article.format, ...article.topics].join(" ").toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
 }
