@@ -6,8 +6,6 @@ export type Post = {
   date: string;
   coverImage: string;
   coverImageDark?: string;
-  previewImage?: string;
-  previewImageDark?: string;
   author: Author;
   excerpt: string;
   ogImage: {

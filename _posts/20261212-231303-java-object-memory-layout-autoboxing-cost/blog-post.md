@@ -4,8 +4,6 @@ excerpt: "Object headers, padding and compressed oops explained with real measur
 preview: false
 coverImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover-light.webp"
 coverImageDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover-dark.webp"
-previewImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square-light.png"
-previewImageDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square-dark.png"
 ogImage:
   url: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/og.png"
 date: "2026-12-14T00:00:00.000Z"

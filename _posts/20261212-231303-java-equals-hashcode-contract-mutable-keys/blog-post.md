@@ -4,8 +4,6 @@ excerpt: "The equals and hashCode contract in plain words, and why changing one 
 preview: false
 coverImage: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/cover-light.webp"
 coverImageDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/cover-dark.webp"
-previewImage: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/square-light.png"
-previewImageDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/square-dark.png"
 ogImage:
   url: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/og.png"
 date: "2026-12-14T00:00:00.000Z"
