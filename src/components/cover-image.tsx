@@ -6,9 +6,10 @@ type Props = {
   title: string;
   src: string;
   slug?: string;
+  square?: boolean;
 };
 
-const CoverImage = ({ title, src, slug }: Props) => {
+const CoverImage = ({ title, src, slug, square = false }: Props) => {
   const image = (
     <Image
       src={src}
@@ -17,7 +18,7 @@ const CoverImage = ({ title, src, slug }: Props) => {
         "hover:shadow-lg transition-shadow duration-200": slug,
       })}
       width={700}
-      height={300}
+      height={square ? 700 : 300}
     />
   );
   return (

@@ -2,9 +2,10 @@
 title: "An Integer Costs 16 Bytes: Where Your Java Memory Really Goes"
 excerpt: "Object headers, padding and compressed oops explained with real measurements, plus what autoboxing costs on a hot path."
 preview: false
-coverImage: "/assets/blog/java-object-memory-layout/cover.png"
+coverImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover.png"
+previewImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square.png"
 ogImage:
-  url: "/assets/blog/java-object-memory-layout/og.png"
+  url: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/og.png"
 date: "2026-12-14T00:00:00.000Z"
 author:
   name: Maciej Leśniak
@@ -74,7 +75,7 @@ class Tick {
 
 That's 21 bytes of data. The object takes 40.
 
-![Byte layout of a Tick object: 40 bytes with default headers, including 12 bytes of header and 7 of padding, and 32 bytes with compact headers](/assets/blog/java-object-memory-layout/tick-object-layout.svg)
+![Byte layout of a Tick object: 40 bytes with default headers, including 12 bytes of header and 7 of padding, and 32 bytes with compact headers](/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/tick-object-layout.svg)
 
 Look at the order of the fields. I declared `ts` first, but the JVM put `qty` first. It's free to move fields around, and
 here it used the small `int` to fill the 4-byte gap after the header. So there's no need to sort your fields by
@@ -172,7 +173,7 @@ method can change your object, but it can't make your variable point to a differ
 This matters for memory, too. A `long[]` holds the numbers themselves, side by side. A `List<Long>` holds references, and
 the numbers live somewhere else.
 
-![Diagram: a long array stores prices side by side, while a List of Long stores references that point to separate 24-byte objects](/assets/blog/java-object-memory-layout/long-array-vs-boxed-list.svg)
+![Diagram: a long array stores prices side by side, while a List of Long stores references that point to separate 24-byte objects](/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/long-array-vs-boxed-list.svg)
 
 That's where the 28 MB comes from: 4 bytes for each reference and 24 for each `Long`, times a million.
 

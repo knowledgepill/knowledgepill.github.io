@@ -8,6 +8,7 @@ import {TagsList} from "@/components/tags-list";
 type Props = {
   title: string;
   coverImage: string;
+  previewImage?: string;
   date: string;
   excerpt: string;
   author: Author;
@@ -20,6 +21,7 @@ type Props = {
 export function PostPreview({
                               title,
                               coverImage,
+                              previewImage,
                               date,
                               excerpt,
                               author,
@@ -30,9 +32,9 @@ export function PostPreview({
                             }: Props) {
   return (
     <div>
-      {showCoverImage && coverImage && (
+      {showCoverImage && (previewImage || coverImage) && (
         <div className="mb-5">
-          <CoverImage slug={slug} title={title} src={coverImage}/>
+          <CoverImage slug={slug} title={title} src={previewImage || coverImage} square={!!previewImage}/>
         </div>
       )}
 

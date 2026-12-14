@@ -14,6 +14,7 @@ export function Stories({posts, showCoverImage = false}: Props) {
           key={post.slug}
           title={post.title}
           coverImage={post.coverImage}
+          previewImage={post.previewImage}
           date={post.date}
           author={post.author}
           slug={post.slug}
