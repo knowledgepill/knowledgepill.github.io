@@ -2,8 +2,10 @@
 title: "An Integer Costs 16 Bytes: Where Your Java Memory Really Goes"
 excerpt: "Object headers, padding and compressed oops explained with real measurements, plus what autoboxing costs on a hot path."
 preview: false
-coverImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover.png"
-previewImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square.png"
+coverImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover-light.png"
+coverImageDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/cover-dark.png"
+previewImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square-light.png"
+previewImageDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/square-dark.png"
 ogImage:
   url: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/og.png"
 date: "2026-12-14T00:00:00.000Z"
