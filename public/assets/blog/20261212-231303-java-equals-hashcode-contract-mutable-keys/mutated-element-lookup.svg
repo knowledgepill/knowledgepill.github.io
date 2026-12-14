@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="860" height="560" fill="#fff"/>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4A5568"/></marker></defs>
+<text x="40" y="40" font-size="22" font-weight="700" text-anchor="start" fill="#1B2A4A">1. Add the order</text>
+<rect x="40" y="58" width="330" height="96" rx="12" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<text x="205" y="92" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Order T-1, status NEW</text>
+<text x="205" y="124" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">hashCode() = hash of NEW</text>
+<line x1="372" y1="106" x2="446" y2="106" stroke="#4A5568" stroke-width="2" marker-end="url(#a)"/>
+<rect x="450" y="58" width="370" height="96" rx="12" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="635" y="92" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Entry in the set</text>
+<text x="635" y="124" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">stored hash: hash of NEW</text>
+<text x="40" y="206" font-size="22" font-weight="700" text-anchor="start" fill="#1B2A4A">2. Change the status. The set is not told.</text>
+<rect x="40" y="224" width="330" height="96" rx="12" fill="#FFF6E5" stroke="#E39B17" stroke-width="2"/>
+<text x="205" y="258" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Order T-1, status FILLED</text>
+<text x="205" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">hashCode() = hash of FILLED</text>
+<rect x="450" y="224" width="370" height="96" rx="12" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="635" y="258" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Entry in the set</text>
+<text x="635" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">stored hash: still hash of NEW</text>
+<text x="40" y="372" font-size="22" font-weight="700" text-anchor="start" fill="#1B2A4A">3. Ask: contains(order)?</text>
+<rect x="40" y="390" width="370" height="130" rx="12" fill="#FDECEC" stroke="#D64545" stroke-width="2"/>
+<text x="225" y="424" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Search with the new value</text>
+<text x="225" y="456" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">hash does not match the stored one</text>
+<text x="225" y="492" font-size="20" font-weight="700" text-anchor="middle" fill="#1B2A4A">false</text>
+<rect x="450" y="390" width="370" height="130" rx="12" fill="#FDECEC" stroke="#D64545" stroke-width="2"/>
+<text x="635" y="424" font-size="19" font-weight="700" text-anchor="middle" fill="#1B2A4A">Search with the old value</text>
+<text x="635" y="456" font-size="17" font-weight="400" text-anchor="middle" fill="#1B2A4A">hash matches, but equals() says no</text>
+<text x="635" y="492" font-size="20" font-weight="700" text-anchor="middle" fill="#1B2A4A">false</text>
+</svg>
