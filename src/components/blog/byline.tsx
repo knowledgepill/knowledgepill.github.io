@@ -7,7 +7,7 @@ export function Byline({article}: { article: Article }) {
   return (
     <div className="flex items-center gap-3">
       <Avatar size="lg">
-        <AvatarImage src={author.picture} alt=""/>
+        <AvatarImage src={article.authorPicture ?? author.picture} alt=""/>
         <AvatarFallback>ML</AvatarFallback>
       </Avatar>
       <div>

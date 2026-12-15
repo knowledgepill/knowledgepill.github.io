@@ -9,6 +9,8 @@ export type Article = {
   coverDark?: string;
   /** The article's own picture, shown instead of the diagram. */
   thumbnail?: Thumbnail;
+  /** The author's photo next to the name, from the front matter. Without it the byline shows the one of "About me". */
+  authorPicture?: string;
   slides?: Slide[];
   infographic?: Infographic;
 };

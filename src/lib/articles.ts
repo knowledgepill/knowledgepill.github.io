@@ -10,6 +10,7 @@ export const toArticle = (post: Post): Article => ({
   date: post.date,
   cover: post.coverImage,
   coverDark: post.coverImageDark,
+  authorPicture: post.author?.picture,
   thumbnail: post.thumbnail && post.thumbnailWidth && post.thumbnailHeight
     ? {src: post.thumbnail, light: post.thumbnailLight, width: post.thumbnailWidth, height: post.thumbnailHeight}
     : undefined,
