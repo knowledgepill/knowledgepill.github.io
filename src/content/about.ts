@@ -1,6 +1,6 @@
 export const author = {
   name: "Maciej Leśniak",
-  picture: "/assets/blog/authors/maciek1.png",
+  picture: "/assets/blog/authors/maciek2.jpg",
   role: "Senior Java developer and technical leader",
   intro:
     "I have 10+ years of experience building software across financial services, IoT and e-commerce. I focus on real-time, event-driven distributed systems.",
