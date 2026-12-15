@@ -38,6 +38,10 @@ carousel:
 infographic: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-light.png"
 infographicDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-dark.png"
 infographicAlt: "The object that vanished from a HashSet"
+thumbnail: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/thumbnail.webp"
+thumbnailLight: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/thumbnail-light.webp"
+thumbnailWidth: 1536
+thumbnailHeight: 1024
 ---
 
 Here's a bug that looks like a JVM problem and isn't one.
