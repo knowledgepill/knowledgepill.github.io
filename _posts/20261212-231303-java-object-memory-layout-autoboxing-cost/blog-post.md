@@ -36,6 +36,9 @@ carousel:
 infographic: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/infographic-light.png"
 infographicDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/infographic-dark.png"
 infographicAlt: "An Integer costs 16 bytes"
+thumbnail: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/thumbnail.webp"
+thumbnailWidth: 1536
+thumbnailHeight: 1024
 ---
 
 Store one million prices in a `long[]`, and you use 8 MB.
