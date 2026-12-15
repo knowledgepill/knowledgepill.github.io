@@ -7,7 +7,13 @@ export type Article = {
   topics: string[];
   cover?: string;
   coverDark?: string;
+  slides?: Slide[];
+  infographic?: Infographic;
 };
+
+export type Slide = { src: string; alt: string };
+
+export type Infographic = { light: string; dark?: string; alt: string };
 
 export type Topic = { name: string; count: number; articles: Article[] };
 

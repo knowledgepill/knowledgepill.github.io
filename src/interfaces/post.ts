@@ -6,6 +6,12 @@ export type Post = {
   date: string;
   coverImage: string;
   coverImageDark?: string;
+  /** LinkedIn carousel slides: shown instead of the cover on the article page. */
+  carousel?: { src: string; alt: string }[];
+  /** One-page poster of the article, shown after the text. */
+  infographic?: string;
+  infographicDark?: string;
+  infographicAlt?: string;
   author: Author;
   excerpt: string;
   ogImage: {

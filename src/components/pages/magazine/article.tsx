@@ -2,7 +2,9 @@ import Link from "next/link";
 import {mainTopic, relatedArticles, topicHref, type Article} from "@/components/blog/article";
 import {ArticleBody} from "@/components/blog/article-body";
 import {Byline} from "@/components/blog/byline";
+import {Carousel} from "@/components/blog/carousel";
 import {Cover} from "@/components/blog/cover";
+import {InfographicFigure} from "@/components/blog/infographic";
 import {Page} from "@/components/blog/page";
 import {TableOfContents} from "@/components/blog/table-of-contents";
 import {headline, Story} from "@/components/pages/magazine/parts";
@@ -23,8 +25,9 @@ export function MagazineArticle({article, body, articles}: { article: Article; b
         <div className="grid grid-cols-1 gap-x-10 xl:grid-cols-[13rem_minmax(0,42rem)_13rem] xl:justify-center">
           <div className="max-xl:hidden"><TableOfContents headings={body.headings} className="sticky top-24"/></div>
           <div className="mx-auto flex w-full max-w-[42rem] flex-col gap-10">
-            <Cover article={article}/>
+            {article.slides ? <Carousel slides={article.slides}/> : <Cover article={article}/>}
             <ArticleBody html={body.html} className="font-serif"/>
+            {article.infographic && <InfographicFigure infographic={article.infographic}/>}
           </div>
         </div>
       </article>
