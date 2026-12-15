@@ -9,7 +9,7 @@ ogImage:
 date: "2026-12-14T00:00:00.000Z"
 author:
   name: Maciej Leśniak
-  picture: "/assets/blog/authors/maciek1.png"
+  picture: "/assets/blog/authors/maciek3.jpg"
 tags:
   - Java
   - Performance
