@@ -6,6 +6,11 @@ export type Post = {
   date: string;
   coverImage: string;
   coverImageDark?: string;
+  /** The article's own picture, shown instead of the cover. Its size gives the frame its shape. */
+  thumbnail?: string;
+  thumbnailLight?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
   /** LinkedIn carousel slides: shown instead of the cover on the article page. */
   carousel?: { src: string; alt: string }[];
   /** One-page poster of the article, shown after the text. */

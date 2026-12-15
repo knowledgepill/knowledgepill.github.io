@@ -7,9 +7,14 @@ export type Article = {
   topics: string[];
   cover?: string;
   coverDark?: string;
+  /** The article's own picture, shown instead of the diagram. */
+  thumbnail?: Thumbnail;
   slides?: Slide[];
   infographic?: Infographic;
 };
+
+/** `src` shows in both themes, or only in the dark one when there is a `light` picture. The size gives the frame its shape. */
+export type Thumbnail = { src: string; light?: string; width: number; height: number };
 
 export type Slide = { src: string; alt: string };
 
