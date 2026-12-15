@@ -18,7 +18,7 @@ export function MagazineAbout({articles}: { articles: Article[] }) {
           {author.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="flex flex-col gap-5 max-md:order-first">
-          <Image src={author.picture} alt={author.name} width={640} height={640} className="w-40 md:w-full"/>
+          <Image src={author.picture} alt={author.name} width={640} height={640} className="corner-cut w-40 md:w-full"/>
           <AuthorLinks className="flex flex-wrap gap-x-5 gap-y-2 md:flex-col"/>
         </div>
       </section>
