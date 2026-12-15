@@ -14,6 +14,28 @@ tags:
   - Java
   - Collections
   - Screening questions
+carousel:
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-01.png"
+    alt: "In the set. Not found."
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-02.png"
+    alt: "The contract goes one way"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-03.png"
+    alt: "The set reads the hash once"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-04.png"
+    alt: "Neither value finds it"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-05.png"
+    alt: "Same bucket won't save you"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-06.png"
+    alt: "Then it gets worse"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-07.png"
+    alt: "Where you'll meet it"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-08.png"
+    alt: "Three more ways to break it"
+  - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-09.png"
+    alt: "Key takeaways"
+infographic: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-light.png"
+infographicDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-dark.png"
+infographicAlt: "The object that vanished from a HashSet"
 ---
 
 Here's a bug that looks like a JVM problem and isn't one.
