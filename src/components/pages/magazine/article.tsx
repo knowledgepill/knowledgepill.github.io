@@ -21,10 +21,10 @@ export function MagazineArticle({article, body, articles}: { article: Article; b
           <p className="max-w-2xl font-serif text-xl leading-snug text-muted-foreground sm:text-2xl">{article.excerpt}</p>
           <div className="pt-1 text-left"><Byline article={article}/></div>
         </header>
-        {/* The text stays in the middle, the table of contents uses the empty margin */}
-        <div className="grid grid-cols-1 gap-x-10 xl:grid-cols-[13rem_minmax(0,42rem)_13rem] xl:justify-center">
+        {/* Two columns: the table of contents on the left, the text takes the rest of the page width */}
+        <div className="grid grid-cols-1 gap-x-10 xl:grid-cols-[13rem_minmax(0,1fr)]">
           <div className="max-xl:hidden"><TableOfContents headings={body.headings} className="sticky top-24"/></div>
-          <div className="mx-auto flex w-full max-w-[42rem] flex-col gap-10">
+          <div className="mx-auto flex w-full max-w-[56rem] flex-col gap-10">
             {article.slides ? <Carousel slides={article.slides}/> : <Cover article={article}/>}
             <ArticleBody html={body.html} className="font-serif"/>
             {article.infographic && <InfographicFigure infographic={article.infographic}/>}

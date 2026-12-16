@@ -67,6 +67,9 @@
     border-radius: var(--radius-lg);
   }
 
+  /* A click opens the picture full size (ArticleBody) */
+  img:not(a img) { cursor: zoom-in; }
+
   figure.code {
     overflow: hidden;
     border: 1px solid var(--border);
