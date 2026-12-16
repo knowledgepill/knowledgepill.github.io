@@ -1,7 +1,6 @@
 ---
 title: "The Object That Vanished From a HashSet (While Still Being in It)"
 excerpt: "The equals and hashCode contract in plain words, and why changing one field can make an object unfindable in a HashSet."
-preview: false
 coverImage: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/diagram-light.webp"
 coverImageDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/diagram-dark.webp"
 ogImage:
@@ -14,6 +13,7 @@ tags:
   - Java
   - Collections
   - Screening questions
+status: published
 carousel:
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-01.png"
     alt: "In the set. Not found."
@@ -161,7 +161,7 @@ bucket, which is empty or holds something else.
 
 ![Diagram: the set stores the hash of status NEW; after the status changes to FILLED, searching with the new value misses on the hash and searching with the old value misses on equals](/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/mutated-element-lookup.svg)
 
-Here's a detail most answers skip. People say "the bucket changed". Often it did, but that isn't the whole story. With
+Here's a detail most developers skip. People say "the bucket changed". Often it did, but that isn't the whole story. With
 only 16 buckets, the old and new hash codes will sometimes point to the same one.
 
 You still won't find it. Before it ever calls `equals()`, `HashMap` compares the saved hash with the hash you're
@@ -173,7 +173,7 @@ bucket were enough, some of them would have been found. All 10,000 vanished.
 
 ## The old value doesn't help either
 
-A clever candidate might say: "Fine, then I'll search with the old values."
+A clever developer might say: "Fine, then I'll search with the old values."
 
 ```java
 set.contains(new Order("T-1", "NEW")); // false
@@ -189,7 +189,7 @@ That has some ugly consequences:
 
 * `set.remove(order)` returns `false` and removes nothing.
 * `set.add(order)` returns `true` and adds the same object **again**. My set now printed
-  `[T-1:FILLED, T-1:FILLED]`. A set with a duplicate.
+  `[T-1:FILLED, T-1:FILLED]`. **A set with a duplicate**.
 * If the set lives a long time, the lost elements pile up. Your code tries to remove them, nothing happens, and memory
   keeps growing.
 
@@ -204,10 +204,15 @@ and the change are far apart. The version I'd look for first involves the databa
 class Entity {
     Long id; // null until the database assigns it
 
-    @Override public boolean equals(Object o) {
+    @Override
+    public boolean equals(Object o) {
         return this == o || o instanceof Entity e && id != null && id.equals(e.id);
     }
-    @Override public int hashCode() { return Objects.hashCode(id); }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
 }
 ```
 
@@ -237,15 +242,20 @@ changing.
 
 ## Three more ways to break it
 
-Mutable fields are the most common cause, but interviewers often follow up with "what else can go wrong?"
+Mutable fields are the most common cause, but what else can go wrong?
 
 ### 1. You wrote equals() and forgot hashCode()
 
 ```java
 class Trade {
     final String id;
-    Trade(String id) { this.id = id; }
-    @Override public boolean equals(Object o) {
+
+    Trade(String id) {
+        this.id = id;
+    }
+
+    @Override
+    public boolean equals(Object o) {
         return o instanceof Trade t && t.id.equals(id);
     }
     // no hashCode()
@@ -258,8 +268,10 @@ numbers for different objects as far as it reasonably can
 
 ```java
 var trades = new HashSet<Trade>();
+
 trades.add(new Trade("A"));
 trades.add(new Trade("A"));
+
 trades.size();                   // 2
 trades.contains(new Trade("A")); // false
 ```
@@ -348,7 +360,7 @@ everything into a new `HashSet` also works, because every hash is calculated aga
 
 Treat both as first aid. The real fix is the key.
 
-## How to answer this in a screening
+## In case a similar question comes up during a screening...
 
 A strong answer fits in about a minute:
 
@@ -373,7 +385,7 @@ first.
 
 ---
 
-Try this today: search your codebase for `HashSet<` and `HashMap<`, and check the key types. If you find one with a
+Try this today: search your codebase for `HashSet` and `HashMap`, and check the key types. If you find one with a
 setter for a field used in `equals()`, you've probably found a bug that's waiting for its moment.
 
 **References**
