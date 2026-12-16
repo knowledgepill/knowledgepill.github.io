@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#3A4250"/>
+  </marker>
+</defs>
+<rect width="1200" height="900" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="24" font-weight="bold" fill="#1B2A4A">How the memory numbers overlap</text>
+<text x="40" y="72" font-size="15" fill="#3A4250">Each box is what one tool measures. Not to scale. Overlap means: counted by both.</text>
+
+<!-- Container limit -->
+<rect x="40" y="100" width="920" height="480" rx="12" fill="#FFFFFF" stroke="#D64545" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="60" y="130" font-size="17" font-weight="bold" fill="#4A1414">Container limit (memory.max)</text>
+<text x="60" y="153" font-size="14" fill="#4A1414">Counts all memory charged to the container, page cache too. Read: memory.current, docker stats, kubectl top</text>
+<text x="60" y="566" font-size="14" font-weight="bold" fill="#4A1414">Reached → OOM kill</text>
+
+<!-- NMT reserved -->
+<rect x="315" y="196" width="845" height="352" rx="12" fill="#F4F5F7" fill-opacity="0.5" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="978" y="300" font-size="15" font-weight="bold" fill="#3A4250">NMT reserved</text>
+<text x="978" y="322" font-size="14" fill="#3A4250">address space set</text>
+<text x="978" y="341" font-size="14" fill="#3A4250">aside, not memory.</text>
+<text x="978" y="365" font-size="14" fill="#3A4250">Can be bigger than</text>
+<text x="978" y="384" font-size="14" fill="#3A4250">the container limit.</text>
+
+<!-- RSS -->
+<rect x="70" y="180" width="520" height="360" rx="12" fill="#EEF4FF" fill-opacity="0.85" stroke="#3B6FE0" stroke-width="2"/>
+<text x="85" y="210" font-size="16" font-weight="bold" fill="#1B2A4A">RSS: process pages in RAM</text>
+<text x="85" y="231" font-size="13" fill="#1B2A4A">ps -o rss · /proc/&lt;pid&gt;/status</text>
+
+<!-- NMT committed -->
+<rect x="330" y="240" width="560" height="280" rx="12" fill="#FFF6E5" fill-opacity="0.75" stroke="#E39B17" stroke-width="2"/>
+<!-- RSS outline again on top, so the overlap is visible -->
+<rect x="70" y="180" width="520" height="360" rx="12" fill="none" stroke="#3B6FE0" stroke-width="2"/>
+<text x="875" y="266" font-size="16" font-weight="bold" fill="#4A3410" text-anchor="end">NMT committed: what the JVM</text>
+<text x="875" y="286" font-size="16" font-weight="bold" fill="#4A3410" text-anchor="end">asked the OS for</text>
+<text x="875" y="306" font-size="13" fill="#4A3410" text-anchor="end">jcmd &lt;pid&gt; VM.native_memory summary</text>
+
+<!-- Region labels -->
+<text x="85" y="330" font-size="15" font-weight="bold" fill="#1B2A4A">Only in RSS</text>
+<text x="85" y="352" font-size="14" fill="#1B2A4A">native libraries,</text>
+<text x="85" y="371" font-size="14" fill="#1B2A4A">JNI and malloc</text>
+<text x="85" y="390" font-size="14" fill="#1B2A4A">outside the JVM,</text>
+<text x="85" y="409" font-size="14" fill="#1B2A4A">mapped files.</text>
+<text x="85" y="433" font-size="14" font-style="italic" fill="#1B2A4A">NMT can't see these.</text>
+
+<text x="460" y="360" font-size="15" font-weight="bold" fill="#1B2A4A" text-anchor="middle">In both</text>
+<text x="460" y="382" font-size="14" fill="#1B2A4A" text-anchor="middle">JVM memory that</text>
+<text x="460" y="401" font-size="14" fill="#1B2A4A" text-anchor="middle">has been touched</text>
+
+<text x="740" y="360" font-size="15" font-weight="bold" fill="#4A3410" text-anchor="middle">Only in NMT</text>
+<text x="740" y="382" font-size="14" fill="#4A3410" text-anchor="middle">committed, but</text>
+<text x="740" y="401" font-size="14" fill="#4A3410" text-anchor="middle">not touched yet</text>
+
+<!-- NMT areas -->
+<text x="345" y="448" font-size="13" fill="#4A3410">NMT areas:</text>
+<rect x="345" y="458" width="62" height="34" rx="12" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<text x="376" y="480" font-size="13" text-anchor="middle" fill="#1B2A4A">Heap</text>
+<rect x="415" y="458" width="46" height="34" rx="12" fill="#FFFFFF" stroke="#E39B17" stroke-width="2"/>
+<text x="438" y="480" font-size="13" text-anchor="middle" fill="#4A3410">GC</text>
+<rect x="469" y="458" width="68" height="34" rx="12" fill="#FFFFFF" stroke="#E39B17" stroke-width="2"/>
+<text x="503" y="480" font-size="13" text-anchor="middle" fill="#4A3410">Thread</text>
+<rect x="545" y="458" width="92" height="34" rx="12" fill="#FFFFFF" stroke="#E39B17" stroke-width="2"/>
+<text x="591" y="480" font-size="13" text-anchor="middle" fill="#4A3410">Metaspace</text>
+<rect x="645" y="458" width="56" height="34" rx="12" fill="#FFFFFF" stroke="#E39B17" stroke-width="2"/>
+<text x="673" y="480" font-size="13" text-anchor="middle" fill="#4A3410">Code</text>
+<rect x="709" y="458" width="168" height="34" rx="12" fill="#FFFFFF" stroke="#E39B17" stroke-width="2"/>
+<text x="793" y="480" font-size="13" text-anchor="middle" fill="#4A3410">Other: direct buffers</text>
+
+<!-- Connector from Heap chip to the heap zoom -->
+<line x1="376" y1="492" x2="376" y2="636" stroke="#3B6FE0" stroke-width="2" stroke-dasharray="5 4"/>
+
+<!-- Heap zoom -->
+<text x="400" y="626" font-size="16" font-weight="bold" fill="#1B2A4A">Inside the Java heap</text>
+<rect x="40" y="640" width="780" height="235" rx="12" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="58" y="664" font-size="14" font-weight="bold" fill="#3A4250">Max heap (-Xmx)</text>
+<rect x="58" y="676" width="620" height="185" rx="12" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<text x="74" y="700" font-size="14" font-weight="bold" fill="#1B2A4A">Committed heap · jcmd &lt;pid&gt; GC.heap_info</text>
+<rect x="74" y="712" width="440" height="135" rx="12" fill="#FFF6E5" stroke="#E39B17" stroke-width="2"/>
+<text x="90" y="734" font-size="14" font-weight="bold" fill="#4A3410">Used: live data + garbage</text>
+<rect x="90" y="744" width="270" height="92" rx="12" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="104" y="766" font-size="14" font-weight="bold" fill="#123A22">Live data: survives a full GC</text>
+<text x="104" y="786" font-size="13" fill="#123A22">GC log after jcmd GC.run</text>
+<text x="104" y="805" font-size="13" fill="#123A22">what: class histogram</text>
+<text x="104" y="824" font-size="13" fill="#123A22">who keeps it: heap dump in MAT</text>
+<text x="437" y="785" font-size="14" fill="#4A3410" text-anchor="middle">garbage:</text>
+<text x="437" y="804" font-size="14" fill="#4A3410" text-anchor="middle">short-lived</text>
+<text x="437" y="823" font-size="14" fill="#4A3410" text-anchor="middle">objects</text>
+
+<!-- JFR flow -->
+<line x1="850" y1="790" x2="520" y2="790" stroke="#3A4250" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="860" y="760" font-size="15" font-weight="bold" fill="#3A4250">JFR: allocation (churn)</text>
+<text x="860" y="782" font-size="14" fill="#3A4250">how fast new objects arrive.</text>
+<text x="860" y="801" font-size="14" fill="#3A4250">A flow, not a size: it costs</text>
+<text x="860" y="820" font-size="14" fill="#3A4250">GC work, not footprint.</text>
+</svg>

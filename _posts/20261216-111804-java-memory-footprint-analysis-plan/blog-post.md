@@ -58,10 +58,34 @@ NMT must be enabled at startup. It costs "a 5% -10% performance overhead"
 [1](https://docs.oracle.com/en/java/javase/25/vm/native-memory-tracking.html#GUID-98C3E4BD-6DBC-4BE8-9369-B3EEB858F851),
 so in production you switch it on for the audit, not forever.
 
+## The numbers, and how they overlap
+
+Footprint work uses several numbers, each from a different tool, and they overlap. Here's how they fit together
+before the steps use them.
+
+![How the memory numbers overlap: the container limit around everything, RSS and NMT committed overlapping inside it, NMT reserved reaching past the limit, and the heap's committed, used and live data nested below](/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/memory-terms-overlap.svg)
+
+From the outside in:
+
+* **Container limit** (`memory.max`). The most memory the container may use. It counts everything charged to the
+  container, page cache from files included. Reach it, and the kernel kills a process: an OOM (out of memory) kill.
+* **RSS** (resident set size). The pages of your process that are in RAM right now, as the OS counts them.
+* **NMT committed.** NMT (Native Memory Tracking) is the JVM's own bookkeeping, split by area: heap, GC, threads,
+  metaspace, code and Other (direct buffers). *Committed* is what the JVM has asked the OS for.
+* **NMT reserved.** Address space the JVM has set aside. It isn't memory yet, and it can be bigger than the container.
+* **Heap: committed, used, live data.** *Used* is live data plus garbage. *Live data* is what survives a full GC, and
+  it's the number you size the heap with. A class histogram shows what it is; a heap dump in MAT (Eclipse Memory
+  Analyzer) shows who keeps it.
+* **Allocation, or churn.** How fast new objects arrive. JFR (JDK Flight Recorder) measures it. It's a rate, not a
+  size, so it costs GC work, not footprint.
+
+RSS and NMT committed overlap, but neither contains the other. JVM memory that hasn't been touched yet is in NMT but
+not in RSS. Native libraries that the JVM doesn't manage are in RSS but not in NMT. That's why the two numbers rarely
+match, and why the gap between them tells you something.
+
 ## Step 1: Measure what the OS sees
 
-Start with the number that matters to the machine: the resident set size (RSS), the memory the OS has really given the
-process.
+Start with the number that matters to the machine: RSS, the memory the OS has really given the process.
 
 ```bash
 ps -o rss= -p <pid>
@@ -80,7 +104,6 @@ maximum heap is 25% of that memory
 The limit applies to the whole cgroup (control group, the Linux feature that limits a container's resources), not to
 the heap. When usage reaches `memory.max` and can't be reduced, "the
 OOM killer is invoked in the cgroup" [13](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files).
-OOM means out of memory.
 Kubernetes then shows the container as `OOMKilled` and restarts it
 [12](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/#exceed-a-container-s-memory-limit).
 
@@ -98,20 +121,88 @@ memory outside the heap in two ways:
 So a calm heap graph and clean logs don't prove the memory is fine. Step 1 tells you how big the problem is. Step 2
 tells you where it is.
 
+### How to measure RSS
+
+`ps` works on Linux and macOS. It prints RSS in kibibytes (1 KiB = 1,024 bytes): "the non-swapped physical memory
+that a task has used" [19](https://man7.org/linux/man-pages/man1/ps.1.html#STANDARD_FORMAT_SPECIFIERS).
+
+On Linux, the kernel's own file has the same number, split into parts
+[18](https://docs.kernel.org/filesystems/proc.html#process-specific-subdirectories):
+
+```bash
+grep -E "VmRSS|RssAnon|RssFile" /proc/<pid>/status
+```
+
+`VmRSS` is the total. `RssAnon` is memory that doesn't belong to a file (heap, stacks, buffers), and `RssFile` is
+mapped files, such as the JVM's own libraries.
+
+A container adds a third view: the memory charged to the container. Read it inside the container from the cgroup
+file, in bytes, or from outside with Docker:
+
+```bash
+cat /sys/fs/cgroup/memory.current
+```
+
+```bash
+docker stats --no-stream <container>
+```
+
+`docker stats` first subtracts the inactive file cache
+[20](https://docs.docker.com/reference/cli/docker/container/stats/#description). In Kubernetes, `kubectl top pod`
+shows the "working set", which "typically also includes some cached (file-backed) memory"
+[21](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#memory).
+
+To compare them, I ran the same service in a Linux container with a 2 GB limit. `ps` and `VmRSS` both said
+427,328 KiB, about 417 MB. The container's `memory.current` was 408 MB, and `docker stats` showed 402 MiB. Close, but
+not equal, because the kernel charges memory to the cgroup "which instantiated it", and shared pages, such as the
+JVM's library files, can be charged to another cgroup
+[13](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-ownership). In a service that reads and writes many
+files, the container's number can be higher than RSS instead, because of the page cache.
+
+So compare RSS with NMT in step 2, and compare the container's number with its limit.
+
 ## Step 2: Split it by JVM area
 
 NMT reports memory "by JVM subsystems, such as Java heap, class, code, and thread"
-[4](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/man/java.md#L1213-L1226). Ask for a summary
-with `jcmd`:
+[4](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/man/java.md#L1213-L1226).
 
-```bash
-jcmd <pid> VM.native_memory summary
-```
+### How to measure NMT
+
+NMT takes three moves.
+
+1. **Switch it on at startup.** Add `-XX:NativeMemoryTracking=summary` to the `java` command. `detail` adds the call
+   sites, at a higher cost. `jcmd` can stop NMT, but it can't start it, so a running JVM without the flag can't be
+   measured this way
+   [1](https://docs.oracle.com/en/java/javase/25/vm/native-memory-tracking.html#GUID-39676837-DA61-4F8D-9C5B-9DB1F5147D80).
+2. **Ask for a summary.** `scale=MB` prints megabytes instead of kilobytes
+   [3](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html#commands-for-jcmd):
+
+   ```bash
+   jcmd <pid> VM.native_memory summary scale=MB
+   ```
+
+3. **Watch it change.** Take a baseline, wait, then ask for the difference "against previous baseline"
+   [3](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html#commands-for-jcmd):
+
+   ```bash
+   jcmd <pid> VM.native_memory baseline
+   ```
+
+   ```bash
+   jcmd <pid> VM.native_memory summary.diff scale=MB
+   ```
+
+   Each number is followed by its change since the baseline, for example `committed=446MB -3MB`.
+
+In a container, run `jcmd` inside it: `docker exec <container> jcmd 1 VM.native_memory summary scale=MB`. When `java`
+is the container's main command, its PID (process ID) is 1.
+
+Here is the summary of the test service on macOS:
 
 ![NMT summary: Java Heap 524,288 KB committed, GC 70,752 KB, Other 65,536 KB, Thread 17,310 KB committed of 471,822 KB reserved](/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/screen-nmt-summary.png)
 
-Each row has two numbers. *Reserved* is address space the JVM has set aside. *Committed* is memory it has asked the
-OS to back. The summary "includes total reserved and committed memory"
+Each row has the two numbers from the overlap diagram: *reserved* address space and *committed* memory. The summary
+"includes total reserved and committed memory"
 [3](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html#commands-for-jcmd).
 
 ![Breakdown of the test service: 688 MB committed, 523 MB RSS, 147 MB live data in a 512 MB heap](/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/footprint-breakdown.svg)
@@ -132,15 +223,13 @@ What the audit showed:
 Two cautions.
 
 First, RSS isn't NMT's total. Here RSS (523 MB) was *below* the committed total (688 MB), because committed memory
-counts as resident only once it's touched. That's why you measure after a warm-up.
+counts as resident only once it's touched. The Linux container showed the same pattern: 446 MB committed, 417 MB
+RSS. That's why you measure after a warm-up.
 
 Second, NMT has a blind spot. It "tracks only the memory that the JVM or HotSpot VM uses, not the user's native memory"
 (HotSpot is the name of the JVM, and VM means virtual machine)
 [1](https://docs.oracle.com/en/java/javase/25/vm/native-memory-tracking.html#GUID-39676837-DA61-4F8D-9C5B-9DB1F5147D80).
 If RSS climbs well above NMT's total, look at native libraries.
-
-For growth over time, take a `baseline` and later a `summary.diff`, which reports the change "against previous
-baseline" [3](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html#commands-for-jcmd).
 
 ## Step 3: Look inside the biggest area
 
@@ -320,5 +409,9 @@ Which step gives you the most trouble in your services? Tell me, and I'll go dee
 - [8] Dominator Tree, Eclipse Memory Analyzer: https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/concepts/dominatortree.html
 - [9] Diagnostic Tools, Java SE 25 Troubleshooting Guide, Oracle: https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html
 - [12] Assign Memory Resources to Containers and Pods, Kubernetes: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
-- [13] Control Group v2, Linux kernel documentation: https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files
+- [13] Control Group v2, Linux kernel documentation: https://docs.kernel.org/admin-guide/cgroup-v2.html
 - [16] Bits.java, JDK 25, OpenJDK: https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/nio/Bits.java#L174-L177
+- [18] The /proc Filesystem, Linux kernel documentation: https://docs.kernel.org/filesystems/proc.html
+- [19] ps(1), Linux man-pages: https://man7.org/linux/man-pages/man1/ps.1.html
+- [20] docker container stats, Docker docs: https://docs.docker.com/reference/cli/docker/container/stats/
+- [21] Resource metrics pipeline, Kubernetes: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
