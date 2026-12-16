@@ -40,8 +40,8 @@ infographicDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mut
 infographicAlt: "The object that vanished from a HashSet"
 thumbnail: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/thumbnail.webp"
 thumbnailLight: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/thumbnail-light.webp"
-thumbnailWidth: 1536
-thumbnailHeight: 1024
+thumbnailWidth: 1248
+thumbnailHeight: 832
 ---
 
 Here's a bug that looks like a JVM problem and isn't one.
