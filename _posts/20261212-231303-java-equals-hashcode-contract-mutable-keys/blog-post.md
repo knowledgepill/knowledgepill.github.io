@@ -88,21 +88,23 @@ rules.
 * Equal objects must return the same hash code.
 * The hash code must stay the same while the fields used by `equals()` stay the same.
 
-There's one thing the contract does *not* say, and candidates often get it backwards. Two different objects are
-allowed to have the same hash code. It's slower, because the hash table has to do more work, but it isn't wrong.
+There's one thing the contract does *not* say, and developers often get it backwards. Two different objects are
+allowed to have the same hash code.
 
 So the rule goes in one direction only:
 
-| Situation | Hash codes |
-|---|---|
-| `a.equals(b)` is true | must be the same |
+| Situation              | Hash codes                           |
+|------------------------|--------------------------------------|
+| `a.equals(b)` is true  | must be the same                     |
 | `a.equals(b)` is false | may be the same, better if different |
 
 Think of a hash code as a postcode. Two people at the same address must have the same postcode. Two people with the
 same postcode don't have to live together.
 
-Now look again at the second `hashCode()` rule. It has a condition in it: "while the fields used by `equals()` stay the
-same". The contract lets the hash code change when those fields change. Our `Order` class broke no rule of `Object`.
+Now look again at the second rule in the `hashCode()` list above, the one about staying the same. Oracle's text has a
+condition in it: the hash code must stay the same only "provided no information used in `equals` comparisons on the
+object is modified" [1](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()).
+So the contract lets the hash code change when those fields change. Our `Order` class broke no rule of `Object`.
 
 The rule we broke is in the documentation for `Set`. If you change an element in a way that affects `equals()` while
 it's in the set, the behavior of the set is "not specified"
@@ -206,12 +208,12 @@ example with `UUID.randomUUID()`, so it's never `null`.
 
 It depends on how they search. I changed an element inside four collections and asked each one for it:
 
-| Collection | Finds the changed element? | Why |
-|---|---|---|
-| `ArrayList` | yes | checks every element with `equals()`, no hashing |
-| `HashSet` | no | saved hash doesn't match |
-| `ConcurrentHashMap` key set | no | also saves the hash |
-| `TreeSet` | no, in my test | the element is now in the wrong place in the order |
+| Collection                  | Finds the changed element? | Why                                                |
+|-----------------------------|----------------------------|----------------------------------------------------|
+| `ArrayList`                 | yes                        | checks every element with `equals()`, no hashing   |
+| `HashSet`                   | no                         | saved hash doesn't match                           |
+| `ConcurrentHashMap` key set | no                         | also saves the hash                                |
+| `TreeSet`                   | no, in my test             | the element is now in the wrong place in the order |
 
 `TreeSet` is the interesting one. It doesn't use hash codes at all. It compares elements with `compareTo()`
 [7](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeSet.html). When I changed the smallest of
