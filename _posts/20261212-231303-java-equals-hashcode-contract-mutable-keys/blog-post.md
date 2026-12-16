@@ -123,13 +123,27 @@ class Order {
     String id;
     String status;
 
-    Order(String id, String status) { this.id = id; this.status = status; }
-
-    @Override public boolean equals(Object o) {
-        return o instanceof Order x && id.equals(x.id) && status.equals(x.status);
+    Order(String id, String status) {
+        this.id = id;
+        this.status = status;
     }
-    @Override public int hashCode() { return Objects.hash(id, status); }
-    @Override public String toString() { return id + ":" + status; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Order x
+               && id.equals(x.id)
+               && status.equals(x.status);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, status);
+    }
+    
+    @Override
+    public String toString() {
+        return id + ":" + status;
+    }
 }
 ```
 
