@@ -21,21 +21,14 @@ export const getPostBySlug = (slug: string): Post | null => {
   }
 }
 
+/** Only `status: draft` makes a draft. Any other value, or none, means published. */
+export const isDraft = (post: Post) => post.status === "draft";
+
 export const postSortDesc = (post1: Post, post2: Post) => {
-
-  if (!post1.preview && !post2.preview) {
-    return post1.date > post2.date ? -1 : 1
+  if (isDraft(post1) !== isDraft(post2)) {
+    return isDraft(post1) ? 1 : -1;
   }
-
-  if (!post1.preview && post2.preview) {
-    return -1;
-  }
-
-  if (post1.preview && !post2.preview) {
-    return 1;
-  }
-
-  return post1.date > post2.date ? -1 : 1
+  return post1.date > post2.date ? -1 : 1;
 };
 
 export const getAllPosts =

@@ -24,5 +24,6 @@ export type Post = {
   };
   content: string;
   tags: string[];
-  preview?: boolean;
+  /** A draft has a page at its address, but no list shows it. Without the field the post is published. */
+  status?: "draft" | "published";
 };

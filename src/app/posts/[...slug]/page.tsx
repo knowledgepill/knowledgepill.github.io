@@ -1,8 +1,8 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
-import {PreviewBanner} from "@/components/blog/preview-banner";
+import {DraftBanner} from "@/components/blog/draft-banner";
 import {MagazineArticle} from "@/components/pages/magazine/article";
-import {getAllPosts, getPostBySlug} from "@/lib/api";
+import {getAllPosts, getPostBySlug, isDraft} from "@/lib/api";
 import {getArticles, toArticle} from "@/lib/articles";
 import {renderArticle} from "@/lib/render-article";
 
@@ -10,6 +10,7 @@ type Props = { params: Promise<{ slug: string[] }> };
 
 export const dynamicParams = false;
 
+/** Drafts too: their address works, only the lists leave them out. */
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({slug: post.slug.split("/")}));
 }
@@ -24,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
-    robots: post.preview ? {index: false} : undefined,
+    robots: isDraft(post) ? {index: false} : undefined,
     openGraph: {
       type: "article",
       title: post.title,
@@ -40,7 +41,7 @@ export default async function Post(props: Props) {
   const post = await findPost(props);
   return (
     <>
-      {post.preview && <PreviewBanner/>}
+      {isDraft(post) && <DraftBanner/>}
       <MagazineArticle article={toArticle(post)} body={await renderArticle(post.content)} articles={getArticles()}/>
     </>
   );

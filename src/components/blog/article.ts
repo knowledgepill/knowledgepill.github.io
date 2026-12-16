@@ -13,6 +13,8 @@ export type Article = {
   authorPicture?: string;
   slides?: Slide[];
   infographic?: Infographic;
+  /** Only reachable by its address: the page marks it, and no list shows it. */
+  draft?: boolean;
 };
 
 /** `src` shows in both themes, or only in the dark one when there is a `light` picture. The size gives the frame its shape. */
