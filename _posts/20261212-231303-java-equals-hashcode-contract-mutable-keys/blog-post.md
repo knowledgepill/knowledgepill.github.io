@@ -16,25 +16,25 @@ tags:
 status: published
 carousel:
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-01.png"
-    alt: "In the set. Not found."
+    alt: "Your HashSet is hiding data"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-02.png"
-    alt: "The contract goes one way"
+    alt: "A broken key hides your data"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-03.png"
-    alt: "The set reads the hash once"
+    alt: "The contract: three rules"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-04.png"
-    alt: "Neither value finds it"
+    alt: "A field in the key changes"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-05.png"
-    alt: "Same bucket won't save you"
+    alt: "The ID arrives after add()"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-06.png"
-    alt: "Then it gets worse"
+    alt: "equals() without hashCode()"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-07.png"
-    alt: "Where you'll meet it"
+    alt: "A subclass changes equals()"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-08.png"
-    alt: "Other collections break too"
+    alt: "A record holding a mutable object"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-09.png"
-    alt: "Three more ways to break it"
+    alt: "The fix: two questions per field"
   - src: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/carousel/slide-10.png"
-    alt: "Key takeaways"
+    alt: "Check your codebase today"
 infographic: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-light.png"
 infographicDark: "/assets/blog/20261212-231303-java-equals-hashcode-contract-mutable-keys/infographic-dark.png"
 infographicAlt: "The object that vanished from a HashSet"
@@ -362,7 +362,7 @@ Treat both as first aid. The real fix is the key.
 
 ## In case a similar question comes up during a screening...
 
-A strong answer fits in about a minute:
+A strong answer fits in about a minute: 
 
 * **Contract:** equal objects must have equal hash codes. The reverse isn't required.
 * **Break it without changing anything:** override `equals()` only, and a `HashSet` happily stores duplicates.
