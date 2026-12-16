@@ -1,7 +1,6 @@
 ---
 title: "A Five-Step Memory Footprint Audit for Java Services"
 excerpt: "The heap is only one line of the bill. Measure the whole process, split it by JVM area, look inside the biggest one, and rank the fixes by what they really save."
-preview: false
 coverImage: "/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/diagram-light.webp"
 coverImageDark: "/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/diagram-dark.webp"
 ogImage:
@@ -14,6 +13,7 @@ tags:
   - JVM
   - Memory
   - Overviews
+status: draft
 thumbnail: "/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/thumbnail.webp"
 thumbnailLight: "/assets/blog/20261216-111804-java-memory-footprint-analysis-plan/thumbnail-light.webp"
 thumbnailWidth: 1248
