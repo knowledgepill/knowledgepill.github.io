@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1200" height="560" fill="#FFFFFF"/>
+<text x="90" y="44" font-size="24" font-weight="bold" fill="#1B2A4A">Where the 688 MB went: OrderService with -Xmx512m</text>
+<text x="90" y="72" font-size="15" fill="#3A4250">Measured with NMT, ps and a full GC on JDK 25 (macOS arm64). MB = 1024 x 1024 bytes.</text>
+<text x="90" y="120" font-size="16" font-weight="bold" fill="#1B2A4A">1. NMT: memory the JVM has committed, by area (688 MB)</text>
+<rect x="90.0" y="134" width="711.2" height="56" rx="6" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<text x="445.6" y="168" font-size="15" text-anchor="middle" fill="#1B2A4A">Java Heap 512 MB</text>
+<rect x="801.2" y="134" width="96.0" height="56" rx="6" fill="#FFF6E5" stroke="#E39B17" stroke-width="2"/>
+<text x="849.2" y="168" font-size="15" text-anchor="middle" fill="#1B2A4A">GC 69 MB</text>
+<rect x="897.2" y="134" width="88.9" height="56" rx="6" fill="#FFF6E5" stroke="#E39B17" stroke-width="2"/>
+<text x="941.6" y="168" font-size="15" text-anchor="middle" fill="#1B2A4A">Other 64 MB</text>
+<rect x="986.1" y="134" width="23.5" height="56" rx="6" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2"/>
+<rect x="1009.5" y="134" width="18.9" height="56" rx="6" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2"/>
+<rect x="1028.4" y="134" width="10.6" height="56" rx="6" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2"/>
+<rect x="1039.1" y="134" width="6.2" height="56" rx="6" fill="#F4F5F7" stroke="#9AA3B2" stroke-width="2"/>
+<rect x="90" y="202" width="726.4" height="30" rx="6" fill="#FDECEC" stroke="#D64545" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="102" y="222" font-size="14" fill="#4A1414">What the OS sees (RSS): 523 MB. Committed memory counts here only once it is touched.</text>
+<text x="90" y="260" font-size="14" fill="#3A4250">Grey: Thread 17 MB · Shared class space 14 MB · Code 8 MB · 16 other rows 4 MB.</text>
+<text x="90" y="282" font-size="14" fill="#3A4250">"Other" is the 64 MB direct buffer. Thread reserves 461 MB of stacks but commits only 17 MB.</text>
+<text x="90" y="326" font-size="16" font-weight="bold" fill="#1B2A4A">2. Inside the heap: what survives a full GC</text>
+<rect x="90" y="340" width="711.2" height="56" rx="6" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<rect x="90" y="340" width="204.2" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="192.1" y="374" font-size="15" text-anchor="middle" fill="#123A22">live data 147 MB</text>
+<text x="547.7" y="374" font-size="15" text-anchor="middle" fill="#1B2A4A">room for garbage 365 MB</text>
+<text x="815.2" y="374" font-size="15" fill="#3A4250">heap 512 MB</text>
+<text x="90" y="434" font-size="16" font-weight="bold" fill="#1B2A4A">3. Inside the live data: a cache of 1 million orders, about 145 bytes per entry (zoomed in 3x)</text>
+<rect x="90.0" y="448" width="128.7" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="154.4" y="472" font-size="14" text-anchor="middle" fill="#123A22">String bytes</text>
+<text x="154.4" y="491" font-size="14" text-anchor="middle" fill="#123A22">31 MB</text>
+<rect x="218.7" y="448" width="127.3" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="282.4" y="472" font-size="14" text-anchor="middle" fill="#123A22">HashMap$Node</text>
+<text x="282.4" y="491" font-size="14" text-anchor="middle" fill="#123A22">31 MB</text>
+<rect x="346.0" y="448" width="127.2" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="409.6" y="472" font-size="14" text-anchor="middle" fill="#123A22">Order</text>
+<text x="409.6" y="491" font-size="14" text-anchor="middle" fill="#123A22">31 MB</text>
+<rect x="473.2" y="448" width="96.2" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="521.3" y="472" font-size="14" text-anchor="middle" fill="#123A22">String</text>
+<text x="521.3" y="491" font-size="14" text-anchor="middle" fill="#123A22">23 MB</text>
+<rect x="569.4" y="448" width="95.4" height="56" rx="6" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="617.1" y="472" font-size="14" text-anchor="middle" fill="#123A22">Long key</text>
+<text x="617.1" y="491" font-size="14" text-anchor="middle" fill="#123A22">23 MB</text>
+</svg>

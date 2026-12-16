@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1200" height="460" fill="#FFFFFF"/>
+<text x="60" y="48" font-size="24" font-weight="bold" fill="#1B2A4A">Check the plan: live data after a full GC</text>
+<text x="60" y="76" font-size="15" fill="#3A4250">Same OrderService, measured with jcmd GC.run and the GC log after each change. JDK 25.</text>
+<text x="60" y="146" font-size="17" font-weight="bold" fill="#1B2A4A">Before</text>
+<rect x="170" y="110" width="735" height="56" rx="8" fill="#EEF4FF" stroke="#3B6FE0" stroke-width="2"/>
+<text x="891" y="146" font-size="18" font-weight="bold" text-anchor="end" fill="#1B2A4A">147 MB</text>
+<text x="921" y="146" font-size="15" fill="#3A4250">no changes</text>
+<text x="60" y="236" font-size="17" font-weight="bold" fill="#1B2A4A">Fix 1</text>
+<rect x="170" y="200" width="585" height="56" rx="8" fill="#FFF6E5" stroke="#E39B17" stroke-width="2"/>
+<text x="741" y="236" font-size="18" font-weight="bold" text-anchor="end" fill="#1B2A4A">117 MB</text>
+<text x="771" y="236" font-size="15" fill="#3A4250">-XX:+UseCompactObjectHeaders (flag only)</text>
+<text x="60" y="326" font-size="17" font-weight="bold" fill="#1B2A4A">Fix 1 + 2</text>
+<rect x="170" y="290" width="355" height="56" rx="8" fill="#E9F8EF" stroke="#22A35A" stroke-width="2"/>
+<text x="511" y="326" font-size="18" font-weight="bold" text-anchor="end" fill="#1B2A4A">71 MB</text>
+<text x="541" y="326" font-size="15" fill="#3A4250">+ one String per customer (code change)</text>
+<text x="60" y="404" font-size="15" fill="#3A4250">-20% from the flag, -52% with the code fix. Next candidate (not measured): a map with primitive long keys,</text>
+<text x="60" y="426" font-size="15" fill="#3A4250">which would remove the HashMap$Node and Long objects.</text>
+</svg>
