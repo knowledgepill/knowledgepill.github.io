@@ -1,7 +1,6 @@
 ---
 title: "An Integer Costs 16 Bytes: Where Your Java Memory Really Goes"
 excerpt: "Object headers, padding and compressed oops explained with real measurements, plus what autoboxing costs on a hot path."
-preview: false
 coverImage: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/diagram-light.webp"
 coverImageDark: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/diagram-dark.webp"
 ogImage:
@@ -14,6 +13,7 @@ tags:
   - Java
   - Performance
   - Screening questions
+status: published
 carousel:
   - src: "/assets/blog/20261212-231303-java-object-memory-layout-autoboxing-cost/carousel/slide-01.png"
     alt: "An Integer costs 16 bytes"
@@ -156,7 +156,7 @@ the documentation warns that you may not gain anything
 JDK 25 has an option that shrinks the header from 12 bytes to 8. It packs the class pointer into the unused part of the
 mark word:
 
-```
+```bash
 java -XX:+UseCompactObjectHeaders -jar app.jar
 ```
 
