@@ -18,6 +18,9 @@ async function copyCode(button: HTMLButtonElement) {
 
 type Zoomed = { src: string; alt: string };
 
+/** Diagrams are SVGs; the address may end with a query or a fragment. */
+const isSvg = (src: string) => new URL(src, "http://x").pathname.endsWith(".svg");
+
 export function ArticleBody({html, className}: { html: string; className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState<Zoomed | null>(null);
@@ -44,7 +47,9 @@ export function ArticleBody({html, className}: { html: string; className?: strin
         onClose={() => setZoomed(null)}
         className="m-auto max-h-none outline-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-black/80"
       >
-        {zoomed && <img src={zoomed.src} alt={zoomed.alt} className="max-h-[92vh] w-[min(94vw,100rem)] rounded-lg bg-white object-contain p-3"/>}
+        {zoomed && <img src={zoomed.src} alt={zoomed.alt} className={cn("max-h-[92vh] w-[min(94vw,100rem)] rounded-lg bg-white object-contain p-3",
+          /* SVG diagrams: the same dark version as in the article (article.css) */
+          isSvg(zoomed.src) && "dark:[filter:var(--diagram-dark)]")}/>}
       </dialog>
     </>
   );

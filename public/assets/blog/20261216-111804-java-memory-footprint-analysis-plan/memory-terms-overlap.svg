@@ -4,7 +4,6 @@
     <path d="M0,0 L10,5 L0,10 z" fill="#3A4250"/>
   </marker>
 </defs>
-<rect width="1200" height="900" fill="#FFFFFF"/>
 <text x="40" y="44" font-size="24" font-weight="bold" fill="#1B2A4A">How the memory numbers overlap</text>
 <text x="40" y="72" font-size="15" fill="#3A4250">Each box is what one tool measures. Not to scale. Overlap means: counted by both.</text>
 

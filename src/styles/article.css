@@ -57,7 +57,7 @@
     font-size: 0.85em;
   }
 
-  /* Diagrams have dark text, so they keep a white background in the dark theme */
+  /* Diagrams are SVGs with a transparent background, drawn for a white page. The dark theme inverts them (below). */
   img {
     display: block;
     width: 100%;
@@ -120,7 +120,17 @@
   }
 }
 
+/* Diagrams are drawn for a white page. In the dark theme this filter makes the light boxes dark tints of
+   their colour, the dark text near-white and the arrows light grey: invert, turn the hues back, then lift the
+   darks and dim the lights. The zoomed picture (ArticleBody) uses it too. */
+.dark {
+  --diagram-dark: invert(1) hue-rotate(180deg) contrast(0.77) brightness(1.18) saturate(1.3);
+}
+
 .dark .markdown {
-  img { background: #ffffff; padding: 0.75rem; }
+  /* SVG diagrams: their dark version. Their background is transparent. */
+  img[src$=".svg"] { filter: var(--diagram-dark); }
+  /* Screenshots and other pictures keep a white frame */
+  img:not([src$=".svg"]) { background: #ffffff; padding: 0.75rem; }
   figure.code .shiki, figure.code .shiki span { color: var(--shiki-dark); }
 }
