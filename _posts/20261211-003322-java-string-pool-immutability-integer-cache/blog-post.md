@@ -14,7 +14,11 @@ tags:
   - Java fundamentals
   - JVM
   - Screening questions
-status: draft
+status: published
+thumbnail: "/assets/blog/20261211-003322-java-string-pool-immutability-integer-cache/thumbnail.webp"
+thumbnailLight: "/assets/blog/20261211-003322-java-string-pool-immutability-integer-cache/thumbnail-light.webp"
+thumbnailWidth: 1248
+thumbnailHeight: 832
 ---
 
 This one shows up in screenings all the time, usually as "what does this print?". It looks like a beginner
